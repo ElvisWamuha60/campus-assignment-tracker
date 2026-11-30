@@ -53,6 +53,15 @@ This project demonstrates practical experience with:
 - Automated email notifications.
 - Building solutions to real-world student problems.
 
+  
+## Project Structure
+
+The project contains two independent n8n workflows:
+
+1. `Campus-Assignment-Tracker-clean.json` – Handles assignment registration and confirmation emails.
+2. `Assignment-Deadline-Reminder-clean.json` – Checks deadlines every 15 minutes and sends 24-hour and 1-hour reminders.
+
+Both workflows use the same Google Sheets document to store and retrieve assignment records.
 ## Author
 
 **Elvis Wamuha**
