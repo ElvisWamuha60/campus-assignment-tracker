@@ -1,0 +1,212 @@
+{
+  "name": "Campus Assignment Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Campus Assignment Submission",
+        "formDescription": "Submit your university assignment details to keep track of your coursework and deadlines.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Student Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Course Unit",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Assignment Tittle",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Submission Deadline",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Assignment Description",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Submission Time",
+              "placeholder": "e.g 4:00 PM",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Student Email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2a909feb-49c4-4b7c-9da5-70a8748bcbb7",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_DOCUMENT_ID",
+          "mode": "list",
+          "cachedResultName": "YOUR_GOOGLE_SHEET_NAME",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student Name": "={{ $json['Student Name'] }}",
+            "Course Unit": "={{ $json['Course Unit'] }}",
+            "Assignment Tittle": "={{ $json['Assignment Tittle'] }}",
+            "Deadline Tittle": "={{ $json['Submission Deadline'] }}",
+            "Deadline Time": "={{ $json['Submission Time'] }}",
+            "Description": "={{ $json['Assignment Description'] }}",
+            "Student Email": "={{ $json['Student Email'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Student Name",
+              "displayName": "Student Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course Unit",
+              "displayName": "Course Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assignment Tittle",
+              "displayName": "Assignment Tittle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deadline Tittle",
+              "displayName": "Deadline Tittle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deadline Time",
+              "displayName": "Deadline Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Student Email",
+              "displayName": "Student Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2dbb53a4-7e15-40a9-b86b-f816049b36d6",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Student Email'] }}",
+        "subject": "Assignment Deadline Successfully Recorded",
+        "message": "=<h2>Assignment Successfully Registered!</h2>  <p>Hello {{$json[\"Student Name\"]}},</p>  <p>Your assignment has been successfully added to your Campus Assignment Tracker.</p>  <h3>Assignment Details</h3>  <ul> <li><strong>Course:</strong> {{$json[\"Course Unit\"]}}</li> <li><strong>Assignment:</strong>{{ $json['Assignment Tittle'] }}</li> <li><strong>Deadline:</strong>{{ $json['Deadline Tittle'] }} </li> <li><strong>Time:</strong> {{ $json['Deadline Time'] }}</li> </ul>  <p>Make sure you complete and submit your work before the deadline.</p>  <p>Best regards,<br> Campus Assignment Tracker</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "02927793-4a5b-4dcf-ab1d-ebbd6f267aa3",
+      "name": "Send a message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
